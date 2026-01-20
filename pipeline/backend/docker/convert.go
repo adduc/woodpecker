@@ -83,7 +83,10 @@ func toHostConfig(step *types.Step, conf *config) *container.HostConfig {
 			Memory:     conf.resourceLimit.MemLimit,
 			MemorySwap: conf.resourceLimit.MemSwapLimit,
 		},
-		ShmSize: conf.resourceLimit.ShmSize,
+		ShmSize:     conf.resourceLimit.ShmSize,
+		SecurityOpt: conf.securityConfig.SecurityOpt,
+		CapAdd:      conf.securityConfig.CapAdd,
+		CapDrop:     conf.securityConfig.CapDrop,
 		LogConfig: container.LogConfig{
 			Type: "json-file",
 		},

@@ -23,10 +23,17 @@ import (
 )
 
 type config struct {
-	enableIPv6    bool
-	network       string
-	volumes       []string
-	resourceLimit resourceLimit
+	enableIPv6     bool
+	network        string
+	volumes        []string
+	resourceLimit  resourceLimit
+	securityConfig securityConfig
+}
+
+type securityConfig struct {
+	SecurityOpt []string
+	CapAdd      []string
+	CapDrop     []string
 }
 
 type resourceLimit struct {
@@ -49,6 +56,11 @@ func configFromCli(c *cli.Command) (config, error) {
 			CPUQuota:     c.Int64("backend-docker-limit-cpu-quota"),
 			CPUShares:    c.Int64("backend-docker-limit-cpu-shares"),
 			CPUSet:       c.String("backend-docker-limit-cpu-set"),
+		},
+		securityConfig: securityConfig{
+			SecurityOpt: c.StringSlice("backend-docker-security-opt"),
+			CapAdd:      c.StringSlice("backend-docker-cap-add"),
+			CapDrop:     c.StringSlice("backend-docker-cap-drop"),
 		},
 	}
 

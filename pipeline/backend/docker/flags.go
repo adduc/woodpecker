@@ -89,4 +89,22 @@ var Flags = []cli.Flag{
 		Name:    "backend-docker-limit-cpu-set",
 		Usage:   "set the cpus allowed to execute containers",
 	},
+	//
+	// security options
+	//
+	&cli.StringSliceFlag{
+		Sources: cli.EnvVars("WOODPECKER_BACKEND_DOCKER_SECURITY_OPT"),
+		Name:    "backend-docker-security-opt",
+		Usage:   "security options for containers (e.g. seccomp=unconfined, apparmor=profile)",
+	},
+	&cli.StringSliceFlag{
+		Sources: cli.EnvVars("WOODPECKER_BACKEND_DOCKER_CAP_ADD"),
+		Name:    "backend-docker-cap-add",
+		Usage:   "Linux capabilities to add (e.g. SYS_PTRACE, NET_ADMIN)",
+	},
+	&cli.StringSliceFlag{
+		Sources: cli.EnvVars("WOODPECKER_BACKEND_DOCKER_CAP_DROP"),
+		Name:    "backend-docker-cap-drop",
+		Usage:   "Linux capabilities to drop (e.g. CHOWN, NET_RAW)",
+	},
 }

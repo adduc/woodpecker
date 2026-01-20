@@ -338,3 +338,20 @@ Write-Output ('+ "go vet ./..."');
 `, string(ciScript))
 	}
 }
+
+func TestToHostConfigWithSecurityOptions(t *testing.T) {
+	conf := &config{
+		securityConfig: securityConfig{
+			SecurityOpt: []string{"seccomp=unconfined", "apparmor=docker-default"},
+			CapAdd:      []string{"SYS_PTRACE", "NET_ADMIN"},
+			CapDrop:     []string{"CHOWN"},
+		},
+	}
+
+	step := &backend.Step{Name: "test", UUID: "test-uuid"}
+	hostConfig := toHostConfig(step, conf)
+
+	assert.Equal(t, []string{"seccomp=unconfined", "apparmor=docker-default"}, hostConfig.SecurityOpt)
+	assert.Equal(t, []string{"SYS_PTRACE", "NET_ADMIN"}, []string(hostConfig.CapAdd))
+	assert.Equal(t, []string{"CHOWN"}, []string(hostConfig.CapDrop))
+}
